@@ -54,3 +54,19 @@ hl.config({
 		preserve_split = true, -- You probably want this
 	},
 })
+
+hl.workspace_rule({ workspace = "1", monitor = "DP-1", persistent = true, default_name = "web" })
+hl.workspace_rule({ workspace = "2", monitor = "DP-1", persistent = true, default_name = "code" })
+hl.workspace_rule({ workspace = "3", monitor = "DP-1", persistent = true, default_name = "chat" })
+hl.workspace_rule({ workspace = "4", monitor = "DP-1", persistent = true, default_name = "game" })
+hl.workspace_rule({ workspace = "5", monitor = "DP-1", persistent = true, default_name = "design" })
+hl.layer_rule({
+	name = "noctalia",
+	match = {
+		namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
+	},
+	no_anim = true,
+	ignore_alpha = 0.5,
+	blur = true,
+	blur_popups = true,
+})

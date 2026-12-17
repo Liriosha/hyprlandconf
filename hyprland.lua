@@ -11,3 +11,6 @@ local modules = {
 for i, v in pairs(modules) do
 	require("lua/" .. i .. "/" .. v)
 end
+
+-- For Noctalia Color templates
+require("noctalia").apply_theme()

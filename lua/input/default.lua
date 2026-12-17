@@ -7,16 +7,9 @@ hl.bind( -- Exit hyprland
 	mainMod .. " + M",
 	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
 )
-hl.bind(
-	mainMod .. " + SHIFT + W",
-	hl.dsp.exec_cmd(
-		"pkill waypaper || waypaper --config-file ~/.config/hypr/waypaper/waypaper.ini --backend awww --folder ~/.config/hypr/assets/wallpaper"
-	)
-)
 
 -- App bindings
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(default.terminal)) -- Open terminal
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(default.menu)) -- Toggle start menu
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(default.fileManager)) -- Open explorer
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(default.browser))
 
@@ -24,6 +17,7 @@ hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(default.browser))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 
 -- Change windows
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
@@ -42,30 +36,42 @@ for i = 1, 10 do
 	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
-hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("scratchpad"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:scratchpad" }))
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
--- Laptop multimedia keys for volume and LCD brightness
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(".config/hypr/scripts/volume -i"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(" .config/hypr/scripts/volume -d"), { locked = true, repeating = true })
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd(".config/hypr/scripts/volume -t"), { locked = true, repeating = true })
+-- -- Laptop multimedia keys for volume and LCD brightness
+-- hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(".config/hypr/scripts/volume -i"), { locked = true, repeating = true })
+-- hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(" .config/hypr/scripts/volume -d"), { locked = true, repeating = true })
+-- hl.bind("XF86AudioMute", hl.dsp.exec_cmd(".config/hypr/scripts/volume -t"), { locked = true, repeating = true })
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd(".config/hypr/scripts/microphone -t"), { locked = true, repeating = true })
-hl.bind(
-	"XF86MonBrightnessUp",
-	hl.dsp.exec_cmd(".config/hypr/scripts/brightness -i"),
-	{ locked = true, repeating = true }
-)
-hl.bind(
-	"XF86MonBrightnessDown",
-	hl.dsp.exec_cmd(".config/hypr/scripts/brightness -d"),
-	{ locked = true, repeating = true }
-)
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+-- hl.bind(
+-- 	"XF86MonBrightnessUp",
+-- 	hl.dsp.exec_cmd(".config/hypr/scripts/brightness -i"),
+-- 	{ locked = true, repeating = true }
+-- )
+-- hl.bind(
+-- 	"XF86MonBrightnessDown",
+-- 	hl.dsp.exec_cmd(".config/hypr/scripts/brightness -d"),
+-- 	{ locked = true, repeating = true }
+-- )
+-- hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
+-- hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+-- hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+-- hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+local ipc = "noctalia msg "
+
+-- Core binds
+hl.bind(mainMod .. "+R", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
+hl.bind(mainMod .. "+S", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
+hl.bind(mainMod .. "+comma", hl.dsp.exec_cmd(ipc .. "settings-toggle"))
+hl.bind("ALT + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher"))
+hl.bind(mainMod .. "+SHIFT+W", hl.dsp.exec_cmd(ipc .. "panel-toggle wallpaper"))
+-- Media keys
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(ipc .. "volume-up"))
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(ipc .. "volume-down"))
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd(ipc .. "volume-mute"))
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(ipc .. "brightness-up"))
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(ipc .. "brightness-down"))
 
 -- Screenshotting
 hl.bind("PRINT", hl.dsp.exec_cmd("~/.config/hypr/scripts/grimblast save area --notify | wp-copy"))
